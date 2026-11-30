@@ -9,6 +9,7 @@ Format:
 A task with no `stack:` marker touches both the API and the site.
 
 Current queue:
+- [ ] Booking invitation workflow: on booking create, prepare (not send) a booker `.ics` with the client's name, a client `.ics` and a client WhatsApp message with an add-to-calendar link; outbox `notifications`, download/`wa.me` buttons on My bookings; phase 1 of 003 (approved 2026-11-30, not implemented yet) — plan: `.plan/013-2026-11-30-booking-invitation-workflow.md`
 - [ ] Email booking invitations (.ics) on confirm + reminders before the booking, lead time set by admin list / user default / per booking (needs §0 #4 change; after 002) — plan: `.plan/003-2026-11-16-booking-reminders.md`
 - [ ] CI/CD: harden CI (SHA pins, permissions, CodeQL, zizmor, Dependabot), E2E in CI, auto-deploy staging on merge and prod on release tag with approval (Cloud Run + Cloudflare Pages, OIDC) — plan: `.plan/004-2026-11-16-ci-cd-pipeline.md`
 - [ ] Late cancellation: admin sets a cancellation notice (hours); the user is warned when cancelling inside it, and admins see the cancel date/time plus a red X "less than the approved time" (approved, on hold until the owner says to start) — plan: `.plan/005-2026-11-17-late-cancellation.md`
