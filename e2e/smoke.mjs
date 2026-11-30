@@ -40,6 +40,16 @@ async function noHorizontalScroll(page, where) {
   await page.setViewportSize(phone.viewport);
 }
 
+// Clicks tomorrow in the booking calendar. The calendar shows one month, so on the last day of a
+// month tomorrow is on the next month's page (the first enabled day there).
+async function pickTomorrow(page) {
+  const days = page.locator(".cal-day:not([disabled])");
+  await days.first().waitFor();
+  if (await days.count() > 1) return days.nth(1).click();
+  await page.click('.cal-head button[aria-label="Next month"]');
+  await days.first().click();
+}
+
 async function signIn(page, email, name, { first, last, phone: tel }) {
   step = `signin ${email}`;
   await page.goto(`${WEB}/`);
@@ -145,8 +155,7 @@ await dana.waitForSelector(".office-card");
 step = "book";
 await dana.click(".office-card >> text=חדר טיפול 1 >> xpath=ancestor::article//a");
 await dana.waitForSelector(".slot");
-const days = dana.locator(".cal-day:not([disabled])");
-await days.nth(1).click(); // tomorrow
+await pickTomorrow(dana);
 await dana.waitForSelector(".slot");
 // The slot label starts with its own hour; "– 11:00" below it is the end time, so match the start only.
 const slot = (page, hour) => page.locator(".slot").filter({ hasText: new RegExp(`^${hour}`) });
@@ -203,7 +212,7 @@ if (!(await noa.textContent("h1")).includes("חדר טיפול 1")) {
   await noa.goBack();
   await noa.click(".office-card a.btn >> nth=1");
 }
-await noa.locator(".cal-day:not([disabled])").nth(1).click();
+await pickTomorrow(noa);
 await noa.waitForSelector(".slot.booked");
 check(await noa.locator(".slot.booked").count() === 3, "3 booked hours shown");
 check((await noa.textContent(".price-tag, .card.pad.row")).includes("$"), "English shows $ symbol");
