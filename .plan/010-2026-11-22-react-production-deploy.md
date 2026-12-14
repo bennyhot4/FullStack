@@ -1,8 +1,8 @@
 # Deploy the React site to production
 
-Status: active
+Status: done
 Owner: bennyhot4
-Last updated: 2026-11-22
+Last updated: 2026-11-30
 
 ## Goal
 Replace the vanilla site that is live at `https://houroffice.pages.dev` (still serving `/js/app.js`, uploaded
@@ -10,6 +10,14 @@ Replace the vanilla site that is live at `https://houroffice.pages.dev` (still s
 downtime, no new cost and a one-click way back. This is plan 009's Rollout Order steps 3–5.
 
 `stack:frontend`: no API, collection, index, seed or i18n-key changes.
+
+## Outcome (2026-11-30)
+- Live since 2026-11-22 (first React deployment `da9b1fd2`). Production now serves `/app/index-BVziy1R3.js`,
+  which is exactly what the head of `claude/app-development-plan-imirl7` (`a02b738`) builds, so nothing is left to upload.
+- API revisions: `houroffice-api-00004-585` added the preview CORS origin (step 2), and `houroffice-api-00005-lds`
+  removed it (step 6). Checked again on 2026-11-30: the preview origin gets no `access-control-allow-origin`, and production does.
+- The 7-day Cloud Run and budget watch ended 2026-11-29.
+- Owner-only, not verifiable from the repo: remove the preview origin from the Google OAuth client "HourOffice web".
 
 ## Scope
 ### Today (checked 2026-11-22)
